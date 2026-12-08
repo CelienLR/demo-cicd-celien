@@ -21,3 +21,5 @@
 ### Étapes 9 et 10 — L'artifact
 
 - Réponse de `/version` (jar téléchargé depuis le run https://github.com/CelienLR/demo-cicd-celien/actions/runs/48074036222) : `{"version":"0.1.0-SNAPSHOT"}`
+- Upload sans fichier (run https://github.com/CelienLR/demo-cicd-celien/actions/runs/48074711958) : `No files were found with the provided path: dossier-inexistant/. No artifacts will be uploaded.`
+- Couleur du job `build (25)` : vert ; artifacts du run : aucun (0).
