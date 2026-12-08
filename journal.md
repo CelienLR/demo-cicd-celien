@@ -26,3 +26,7 @@
 - Upload sans fichier (run https://github.com/CelienLR/demo-cicd-celien/actions/runs/48074711958) : `No files were found with the provided path: dossier-inexistant/. No artifacts will be uploaded.`
 - Couleur du job `build (25)` : vert ; artifacts du run : aucun (0).
 - Écart : le job reste vert, l'upload ne lève qu'un warning ; sans `if-no-files-found: error`, un livrable manquant passe inaperçu.
+
+### Critère de fin
+
+- Une PR ouverte affiche les deux checks `build (21)` et `build (25)` au vert.
