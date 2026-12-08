@@ -5,8 +5,8 @@
 | Run     | Heure | Durée | Lien du run |
 | ------- | ----- | ----- | ----------- |
 | prévu   | 14:25 | ~1 min | —           |
-| 1er run | 14:26 | 21 s  | https://github.com/CelienLR/demo-cicd-celien/actions/runs/48070111716/attempts/1 |
-| 2e run  | 14:26 | 19 s  | https://github.com/CelienLR/demo-cicd-celien/actions/runs/48070111716/attempts/2 |
+| 1er run | 15:35 | 23 s  | https://github.com/CelienLR/demo-cicd-celien/actions/runs/48083160212/attempts/1 |
+| 2e run  | 15:36 | 17 s  | https://github.com/CelienLR/demo-cicd-celien/actions/runs/48083160212/attempts/2 |
 
 - Écart : prévu ~1 min, réel ~20 s ; le projet a peu de dépendances, le téléchargement Maven est court.
 - Cache 1er run : `maven cache is not found`
@@ -30,3 +30,13 @@
 ### Critère de fin
 
 - Une PR ouverte affiche les deux checks `build (21)` et `build (25)` au vert.
+
+## TP 08
+
+### Couverture (instructions, JaCoCo)
+
+| Moment  | Tests | Couverture `Version` | Couverture `App` |
+| ------- | ----- | -------------------- | ---------------- |
+| étape 2 | 4     | 72 %                 | 0 %              |
+| étape 6 |       |                      |                  |
+| étape 8 |       |                      |                  |
