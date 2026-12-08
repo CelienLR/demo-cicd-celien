@@ -38,5 +38,5 @@
 | Moment  | Tests | Couverture `Version` | Couverture `App` |
 | ------- | ----- | -------------------- | ---------------- |
 | étape 2 | 4     | 72 %                 | 0 %              |
-| étape 6 |       |                      |                  |
+| étape 6 | 7     | 77 %                 | 0 %              |
 | étape 8 |       |                      |                  |
