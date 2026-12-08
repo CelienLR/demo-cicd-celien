@@ -11,3 +11,9 @@
 - Écart : prévu ~1 min, réel ~20 s ; le projet a peu de dépendances, le téléchargement Maven est court.
 - Cache 1er run : `maven cache is not found`
 - Cache 2e run : `Cache restored from key: setup-java-Linux-x64-maven-d487742443d557c93d7fb93a80484cbf4450c57ce808688bc68ea41629cddc6f`
+
+### Étape 7 — `maven.compiler.release` à 25
+
+- Run : https://github.com/CelienLR/demo-cicd-celien/actions/runs/48073270687
+- Erreur exacte de `build (21)` : `[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.15.0:compile (default-compile) on project demo-cicd: Fatal error compiling: error: release version 25 not supported -> [Help 1]`
+- Branche qui compile encore : `build (25)`
