@@ -21,6 +21,7 @@
     <jar.version>3.5.1</jar.version>
     <shade.version>3.6.2</shade.version>
     <jacoco.version>0.8.15</jacoco.version>
+    <checkstyle-plugin.version>3.6.0</checkstyle-plugin.version>
     <!-- Deliberately outdated: TP 10 needs a real CVE to find (Log4Shell). See the README. -->
     <log4j.version>2.14.1</log4j.version>
   </properties>
@@ -139,6 +140,26 @@
                 </rule>
               </rules>
             </configuration>
+          </execution>
+        </executions>
+      </plugin>
+
+      <!-- Team style rules (checkstyle.xml): a warning fails the build as well. -->
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-checkstyle-plugin</artifactId>
+        <version>${checkstyle-plugin.version}</version>
+        <configuration>
+          <configLocation>checkstyle.xml</configLocation>
+          <consoleOutput>true</consoleOutput>
+          <failOnViolation>true</failOnViolation>
+          <violationSeverity>warning</violationSeverity>
+        </configuration>
+        <executions>
+          <execution>
+            <id>checkstyle</id>
+            <phase>verify</phase>
+            <goals><goal>check</goal></goals>
           </execution>
         </executions>
       </plugin>
