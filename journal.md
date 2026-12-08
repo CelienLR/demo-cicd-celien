@@ -14,12 +14,15 @@
 
 ### Étape 7 — `maven.compiler.release` à 25
 
+- Prédiction : `build (21)` échoue à la compilation, `build (25)` reste vert.
 - Run : https://github.com/CelienLR/demo-cicd-celien/actions/runs/48073270687
 - Erreur exacte de `build (21)` : `[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.15.0:compile (default-compile) on project demo-cicd: Fatal error compiling: error: release version 25 not supported -> [Help 1]`
 - Branche qui compile encore : `build (25)`
 
 ### Étapes 9 et 10 — L'artifact
 
+- Prédiction : `/version` répond `0.1.0-SNAPSHOT` ; sans `if-no-files-found`, l'upload d'un dossier inexistant fait passer le job au rouge.
 - Réponse de `/version` (jar téléchargé depuis le run https://github.com/CelienLR/demo-cicd-celien/actions/runs/48074036222) : `{"version":"0.1.0-SNAPSHOT"}`
 - Upload sans fichier (run https://github.com/CelienLR/demo-cicd-celien/actions/runs/48074711958) : `No files were found with the provided path: dossier-inexistant/. No artifacts will be uploaded.`
 - Couleur du job `build (25)` : vert ; artifacts du run : aucun (0).
+- Écart : le job reste vert, l'upload ne lève qu'un warning ; sans `if-no-files-found: error`, un livrable manquant passe inaperçu.
