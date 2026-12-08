@@ -21,6 +21,14 @@ class VersionTest {
   }
 
   @Test
+  @DisplayName("a fix only moves the patch")
+  void next_patch_only_moves_the_patch() {
+    Version next = Version.parse("1.4.2").nextPatch();
+
+    assertEquals("1.4.3", next.toString());
+  }
+
+  @Test
   @DisplayName("a feature resets the patch")
   void next_minor_resets_the_patch() {
     Version next = Version.parse("1.4.2").nextMinor();
@@ -67,5 +75,17 @@ class VersionTest {
   @DisplayName("a malformed version is rejected, never guessed")
   void parse_rejects_garbage() {
     assertThrows(IllegalArgumentException.class, () -> Version.parse("1.4"));
+  }
+
+  @Test
+  @DisplayName("a negative number is rejected")
+  void constructor_rejects_negative_numbers() {
+    assertThrows(IllegalArgumentException.class, () -> new Version(1, -1, 0));
+  }
+
+  @Test
+  @DisplayName("a non-numeric part is rejected")
+  void parse_rejects_non_numeric_parts() {
+    assertThrows(IllegalArgumentException.class, () -> Version.parse("1.x.2"));
   }
 }

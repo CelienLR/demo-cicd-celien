@@ -39,9 +39,10 @@
 | ------- | ----- | -------------------- | ---------------- |
 | étape 2 | 4     | 72 %                 | 0 %              |
 | étape 6 | 7     | 77 %                 | 0 %              |
-| étape 8 |       |                      |                  |
+| étape 8 | 10    | 100 %                | 0 %              |
 
 ### Étape 7 — Seuil JaCoCo à 80 % sur `Version`
 
 - Prédiction : `Version` est à 77 % à l'étape 6, sous les 80 %, le build échouera.
 - Verdict JaCoCo : `[WARNING] Rule violated for class org.sebsy.cicd.Version: instructions covered ratio is 0.77, but expected minimum is 0.80`
+
