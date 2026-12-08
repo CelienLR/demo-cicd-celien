@@ -17,3 +17,7 @@
 - Run : https://github.com/CelienLR/demo-cicd-celien/actions/runs/48073270687
 - Erreur exacte de `build (21)` : `[ERROR] Failed to execute goal org.apache.maven.plugins:maven-compiler-plugin:3.15.0:compile (default-compile) on project demo-cicd: Fatal error compiling: error: release version 25 not supported -> [Help 1]`
 - Branche qui compile encore : `build (25)`
+
+### Étapes 9 et 10 — L'artifact
+
+- Réponse de `/version` (jar téléchargé depuis le run https://github.com/CelienLR/demo-cicd-celien/actions/runs/48074036222) : `{"version":"0.1.0-SNAPSHOT"}`
