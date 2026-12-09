@@ -110,3 +110,11 @@
 ### Étape 9 — Smoke test rouge
 
 - Prédiction : avec `HEALTH=down`, `/health` répond 503, `curl -f` échoue, le job `image` devient rouge au smoke test et aucune étape ne tourne après.
+- Run rouge (PR #8, non fusionnée) : https://github.com/CelienLR/demo-cicd-celien/actions/runs/48316046583 ; étapes après le smoke test : aucune (seuls les `Post` de nettoyage tournent).
+
+  ```text
+  32e1bc34e7b0ab90f4bc54fcc0b766df007b68d50a0a6657f5500c2dcbaadf02
+  curl: (22) The requested URL returned error: 503
+  ##[error]/health KO
+  ##[error]Process completed with exit code 1.
+  ```
