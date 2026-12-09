@@ -36,6 +36,7 @@ jobs:
           name: Tests (JDK ${{ matrix.java }})   # obligatoire, et distinct par JDK
           path: target/surefire-reports/*.xml
           reporter: java-junit
+          use-actions-summary: 'false'   # v3 écrit sinon dans le résumé du job, pas en check
 
       - if: matrix.java == '25'
         uses: actions/upload-artifact@v7
