@@ -40,6 +40,13 @@ jobs:
             || { docker logs app; echo "::error::/health KO"; exit 1; }
           docker rm -f app
 
+      - name: Scan Trivy
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25  # v0.36.0
+        with:
+          image-ref: ${{ env.IMAGE }}:ci
+          exit-code: '0'
+          severity: 'HIGH,CRITICAL'
+
       - name: Login GHCR
         if: github.event_name == 'push'
         uses: docker/login-action@v4

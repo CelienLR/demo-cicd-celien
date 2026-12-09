@@ -127,3 +127,14 @@
 ### Étape 12 — Pull sans authentification
 
 - `docker pull ghcr.io/celienlr/demo-cicd-celien:sha-f8a6b8e` sans `docker login` : OK (`--platform linux/amd64` sur Mac Apple Silicon, l'image n'est construite que pour amd64) ; `/health` → `{"status":"UP"}`, `/version` → `{"version":"0.1.0-SNAPSHOT"}`.
+
+## TP 10
+
+### Étape 1 — Le SHA de `trivy-action` v0.36.0
+
+```text
+a9c7b0f06e461e9d4b4d1711f154ee024b8d7ab8	refs/tags/v0.36.0
+ed142fd0673e97e23eac54620cfb913e5ce36c25	refs/tags/v0.36.0^{}
+```
+
+- Le commit est `ed142fd0…` (ligne `^{}`, le tag annoté déréférencé) ; `a9c7b0f0…` est l'objet tag lui-même.
