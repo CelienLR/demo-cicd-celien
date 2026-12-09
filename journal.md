@@ -153,3 +153,14 @@ ed142fd0673e97e23eac54620cfb913e5ce36c25	refs/tags/v0.36.0^{}
 ### Étape 5 — Après la montée de log4j
 
 - Prédiction : le jar ressort propre, mais les 3 HIGH de `libc` (CVE-2026-136270) restent, donc le scan reste rouge.
+- Run : https://github.com/CelienLR/demo-cicd-celien/actions/runs/48342087988 ; le jar n'a plus aucune vulnérabilité, le scan reste rouge sur ce qui subsiste :
+
+  ```text
+  ghcr.io/celienlr/demo-cicd-celien:ci (ubuntu 24.04)
+  Total: 3 (HIGH: 3, CRITICAL: 0)
+  │ libc-bin │ CVE-2026-136270 │ HIGH     │ fixed  │ 2.39-0ubuntu8.12  │ 2.39-0ubuntu8.13 │ The OUTPUT_CHARSET environment variable is not sanitized and │
+  │ libc6    │                 │          │        │                   │                  │                                                              │
+  │ locales  │                 │          │        │                   │                  │                                                              │
+  ```
+
+- Composant : le système de l'image de base (`eclipse-temurin:25-jre-noble`, paquets Ubuntu), ni notre code ni une dépendance transitive.
