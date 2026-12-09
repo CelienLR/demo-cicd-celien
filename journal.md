@@ -52,3 +52,10 @@
 - Prédiction : les deux checks passent au rouge, SpotBugs nomme la comparaison de `String` avec `==`.
 - Ligne SpotBugs : `[ERROR] Low: Comparison of String objects using == or != in org.sebsy.cicd.App.health(HttpExchange) [org.sebsy.cicd.App] At App.java:[line 38] ES_COMPARING_STRINGS_WITH_EQ`
 - Run rouge : https://github.com/CelienLR/demo-cicd-celien/actions/runs/48263653374
+
+### Étape 18 — Le ruleset refuse la fusion
+
+- Prédiction : retirer le test de `nextPatch` laisse `Version` à 90 %, la PR reste verte et la fusion reste possible ; une faute de style, elle, met `build (21)` et `build (25)` au rouge et bloque la fusion.
+- PR #4 (test retiré), zone de fusion : `All checks have passed` · `4 successful checks` · `No conflicts with base branch` · `Merging can be performed automatically.`
+- PR #5 (`if` sans accolades), zone de fusion : `Some checks were not successful` · `2 failing, 2 successful checks` · `CI / build (21) (pull_request) Failing after 15s Required` · `CI / build (25) (pull_request) Failing after 19s Required`
+- Le seuil JaCoCo ne voit pas qu'un test a disparu tant que la couverture reste au-dessus de 80 %.
