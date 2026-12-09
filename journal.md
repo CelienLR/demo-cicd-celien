@@ -70,7 +70,7 @@
 | taille de `maven:3.9-eclipse-temurin-25`      | 726 MB |
 | contexte avant `.dockerignore` (étape 5)      | 14.71 kB |
 | contexte après `.dockerignore`                | 14.71 kB |
-| premier build en CI (étape 7)                 |        |
+| premier build en CI (étape 7)                 | 2 min 00 s (étape Build : 1 min 36 s) |
 | second build en CI                            |        |
 | visibilité du paquet à sa création (étape 12) |        |
 
