@@ -1,4 +1,0 @@
-# CVE-2026-136270 — glibc (libc-bin, libc6, locales) livrée par l'image de base eclipse-temurin:25-jre-noble.
-# Non exposé : la faille passe par la variable OUTPUT_CHARSET, que seul notre ENTRYPOINT fixe ; aucun appelant ne contrôle l'environnement du conteneur.
-# Accepté le 2026-12-09 par C. JOSEPH — à revoir le 2027-03-09.
-CVE-2026-136270
