@@ -164,3 +164,14 @@ ed142fd0673e97e23eac54620cfb913e5ce36c25	refs/tags/v0.36.0^{}
   ```
 
 - Composant : le système de l'image de base (`eclipse-temurin:25-jre-noble`, paquets Ubuntu), ni notre code ni une dépendance transitive.
+
+### Étape 13 — Le SBOM
+
+- Ligne `purl` de `log4j-core` dans `bom.json` :
+
+  ```text
+        "purl" : "pkg:maven/org.apache.logging.log4j/log4j-core@2.26.1?type=jar",
+  ```
+
+- Composants livrés : 2 (`log4j-core` et `log4j-api` 2.26.1), en plus du composant principal `demo-cicd` décrit dans `metadata`.
+- JUnit n'y est pas : `<scope>test</scope>` sur `junit-jupiter` dans le `pom.xml`, il ne sert qu'aux tests et n'est pas livré.
