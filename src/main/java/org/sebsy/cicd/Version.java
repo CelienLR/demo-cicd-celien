@@ -21,9 +21,8 @@ public record Version(int major, int minor, int patch) implements Comparable<Ver
   public static Version parse(String raw) {
     Objects.requireNonNull(raw, "raw");
     String[] parts = raw.strip().split("\\.");
-    if (parts.length != 3) {
+    if (parts.length != 3)
       throw new IllegalArgumentException("expected MAJOR.MINOR.PATCH, got: " + raw);
-    }
     try {
       return new Version(
           Integer.parseInt(parts[0]), Integer.parseInt(parts[1]), Integer.parseInt(parts[2]));
