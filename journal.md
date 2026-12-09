@@ -106,3 +106,7 @@
   #12 [build 6/6] RUN mvn -B clean package -DskipTests
   #12 DONE 1.4s
   ```
+
+### Étape 9 — Smoke test rouge
+
+- Prédiction : avec `HEALTH=down`, `/health` répond 503, `curl -f` échoue, le job `image` devient rouge au smoke test et aucune étape ne tourne après.
