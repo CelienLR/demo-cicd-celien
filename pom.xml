@@ -25,7 +25,7 @@
     <spotbugs-plugin.version>4.10.4.1</spotbugs-plugin.version>
     <cyclonedx-plugin.version>2.9.3</cyclonedx-plugin.version>
     <!-- Was 2.14.1 (Log4Shell) until TP 10; keep it on the current 2.x line. -->
-    <log4j.version>2.26.1</log4j.version>
+    <log4j.version>2.14.1</log4j.version>
   </properties>
 
   <dependencies>
