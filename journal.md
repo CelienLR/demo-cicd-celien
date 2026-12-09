@@ -71,7 +71,7 @@
 | contexte avant `.dockerignore` (étape 5)      | 14.71 kB |
 | contexte après `.dockerignore`                | 14.71 kB |
 | premier build en CI (étape 7)                 | 2 min 00 s (étape Build : 1 min 36 s) |
-| second build en CI                            |        |
+| second build en CI                            | 28 s (étape Build : 13 s, toutes les couches `CACHED`) |
 | visibilité du paquet à sa création (étape 12) |        |
 
 - Étape 5 : contexte identique avant et après, BuildKit n'envoie déjà que ce que les `COPY` lisent (`pom.xml`, `src`), pas `target/` (2,3 Mo) ni `.git/` (1 Mo) ; le `.dockerignore` protège un futur `COPY . .`.
