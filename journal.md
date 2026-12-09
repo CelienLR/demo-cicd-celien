@@ -59,3 +59,50 @@
 - PR #4 (test retiré), zone de fusion : `All checks have passed` · `4 successful checks` · `No conflicts with base branch` · `Merging can be performed automatically.`
 - PR #5 (`if` sans accolades), zone de fusion : `Some checks were not successful` · `2 failing, 2 successful checks` · `CI / build (21) (pull_request) Failing after 15s Required` · `CI / build (25) (pull_request) Failing after 19s Required`
 - Le seuil JaCoCo ne voit pas qu'un test a disparu tant que la couverture reste au-dessus de 80 %.
+
+## TP 09
+
+### Mesures
+
+| Mesure                                        | Valeur |
+| --------------------------------------------- | ------ |
+| taille de `demo-cicd:local` (étape 3)         | 463 MB |
+| taille de `maven:3.9-eclipse-temurin-25`      | 726 MB |
+| contexte avant `.dockerignore` (étape 5)      | 14.71 kB |
+| contexte après `.dockerignore`                | 14.71 kB |
+| premier build en CI (étape 7)                 |        |
+| second build en CI                            |        |
+| visibilité du paquet à sa création (étape 12) |        |
+
+- Étape 5 : contexte identique avant et après, BuildKit n'envoie déjà que ce que les `COPY` lisent (`pom.xml`, `src`), pas `target/` (2,3 Mo) ni `.git/` (1 Mo) ; le `.dockerignore` protège un futur `COPY . .`.
+
+### Étape 4 — Le cache de couches
+
+- Prédiction : une ligne de `App.java` modifiée, `COPY src ./src` est la première instruction non `CACHED` ; `pom.xml` modifié, c'est `COPY pom.xml .`, et `dependency:go-offline` repart de zéro.
+- `App.java` modifié :
+
+  ```text
+  #8 [build 2/6] WORKDIR /app
+  #8 CACHED
+  #9 [build 3/6] COPY pom.xml .
+  #9 CACHED
+  #10 [build 4/6] RUN mvn -B dependency:go-offline
+  #10 CACHED
+  #11 [build 5/6] COPY src ./src
+  #12 [build 6/6] RUN mvn -B clean package -DskipTests
+  ```
+
+- `pom.xml` modifié :
+
+  ```text
+  #8 [build 2/6] WORKDIR /app
+  #8 CACHED
+  #9 [build 3/6] COPY pom.xml .
+  #9 DONE 0.0s
+  #10 [build 4/6] RUN mvn -B dependency:go-offline
+  #10 DONE 30.7s
+  #11 [build 5/6] COPY src ./src
+  #11 DONE 0.0s
+  #12 [build 6/6] RUN mvn -B clean package -DskipTests
+  #12 DONE 1.4s
+  ```
