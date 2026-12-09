@@ -118,3 +118,8 @@
   ##[error]/health KO
   ##[error]Process completed with exit code 1.
   ```
+
+### Étape 11 — Les tags publiés
+
+- Tags du paquet `ghcr.io/celienlr/demo-cicd-celien` (run https://github.com/CelienLR/demo-cicd-celien/actions/runs/48320651278) : `main`, `latest`, `sha-f8a6b8e`.
+- Après la prochaine fusion sur `main`, `main` et `latest` désigneront une autre image ; `sha-f8a6b8e` restera sur ce commit.
