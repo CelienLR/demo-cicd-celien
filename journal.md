@@ -138,3 +138,14 @@ ed142fd0673e97e23eac54620cfb913e5ce36c25	refs/tags/v0.36.0^{}
 ```
 
 - Le commit est `ed142fd0…` (ligne `^{}`, le tag annoté déréférencé) ; `a9c7b0f0…` est l'objet tag lui-même.
+
+### Étape 2 — Ce que Trivy trouve
+
+- Run : https://github.com/CelienLR/demo-cicd-celien/actions/runs/48340267634
+- CVE la plus grave :
+
+  ```text
+  │ org.apache.logging.log4j:log4j-core (app.jar) │ CVE-2021-44228 │ CRITICAL │ fixed  │ 2.14.1            │ 2.15.0, 2.3.1, 2.12.2 │ log4j-core: Remote code execution in Log4j 2.x when logs   │
+  ```
+
+- Total : 6 vulnérabilités `HIGH`/`CRITICAL` (système ubuntu 24.04 : 3 HIGH ; jar : 2 CRITICAL, 1 HIGH, toutes sur `log4j-core` 2.14.1).
