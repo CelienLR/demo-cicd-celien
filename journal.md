@@ -149,3 +149,7 @@ ed142fd0673e97e23eac54620cfb913e5ce36c25	refs/tags/v0.36.0^{}
   ```
 
 - Total : 6 vulnérabilités `HIGH`/`CRITICAL` (système ubuntu 24.04 : 3 HIGH ; jar : 2 CRITICAL, 1 HIGH, toutes sur `log4j-core` 2.14.1).
+
+### Étape 5 — Après la montée de log4j
+
+- Prédiction : le jar ressort propre, mais les 3 HIGH de `libc` (CVE-2026-136270) restent, donc le scan reste rouge.
