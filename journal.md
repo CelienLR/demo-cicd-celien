@@ -127,3 +127,51 @@
 ### Étape 12 — Pull sans authentification
 
 - `docker pull ghcr.io/celienlr/demo-cicd-celien:sha-f8a6b8e` sans `docker login` : OK (`--platform linux/amd64` sur Mac Apple Silicon, l'image n'est construite que pour amd64) ; `/health` → `{"status":"UP"}`, `/version` → `{"version":"0.1.0-SNAPSHOT"}`.
+
+## TP 10
+
+### Étape 1 — Le SHA de `trivy-action` v0.36.0
+
+```text
+a9c7b0f06e461e9d4b4d1711f154ee024b8d7ab8	refs/tags/v0.36.0
+ed142fd0673e97e23eac54620cfb913e5ce36c25	refs/tags/v0.36.0^{}
+```
+
+- Le commit est `ed142fd0…` (ligne `^{}`, le tag annoté déréférencé) ; `a9c7b0f0…` est l'objet tag lui-même.
+
+### Étape 2 — Ce que Trivy trouve
+
+- Run : https://github.com/CelienLR/demo-cicd-celien/actions/runs/48340267634
+- CVE la plus grave :
+
+  ```text
+  │ org.apache.logging.log4j:log4j-core (app.jar) │ CVE-2021-44228 │ CRITICAL │ fixed  │ 2.14.1            │ 2.15.0, 2.3.1, 2.12.2 │ log4j-core: Remote code execution in Log4j 2.x when logs   │
+  ```
+
+- Total : 6 vulnérabilités `HIGH`/`CRITICAL` (système ubuntu 24.04 : 3 HIGH ; jar : 2 CRITICAL, 1 HIGH, toutes sur `log4j-core` 2.14.1).
+
+### Étape 5 — Après la montée de log4j
+
+- Prédiction : le jar ressort propre, mais les 3 HIGH de `libc` (CVE-2026-136270) restent, donc le scan reste rouge.
+- Run : https://github.com/CelienLR/demo-cicd-celien/actions/runs/48342087988 ; le jar n'a plus aucune vulnérabilité, le scan reste rouge sur ce qui subsiste :
+
+  ```text
+  ghcr.io/celienlr/demo-cicd-celien:ci (ubuntu 24.04)
+  Total: 3 (HIGH: 3, CRITICAL: 0)
+  │ libc-bin │ CVE-2026-136270 │ HIGH     │ fixed  │ 2.39-0ubuntu8.12  │ 2.39-0ubuntu8.13 │ The OUTPUT_CHARSET environment variable is not sanitized and │
+  │ libc6    │                 │          │        │                   │                  │                                                              │
+  │ locales  │                 │          │        │                   │                  │                                                              │
+  ```
+
+- Composant : le système de l'image de base (`eclipse-temurin:25-jre-noble`, paquets Ubuntu), ni notre code ni une dépendance transitive.
+
+### Étape 13 — Le SBOM
+
+- Ligne `purl` de `log4j-core` dans `bom.json` :
+
+  ```text
+        "purl" : "pkg:maven/org.apache.logging.log4j/log4j-core@2.26.1?type=jar",
+  ```
+
+- Composants livrés : 2 (`log4j-core` et `log4j-api` 2.26.1), en plus du composant principal `demo-cicd` décrit dans `metadata`.
+- JUnit n'y est pas : `<scope>test</scope>` sur `junit-jupiter` dans le `pom.xml`, il ne sert qu'aux tests et n'est pas livré.

@@ -23,8 +23,9 @@
     <jacoco.version>0.8.15</jacoco.version>
     <checkstyle-plugin.version>3.6.0</checkstyle-plugin.version>
     <spotbugs-plugin.version>4.10.4.1</spotbugs-plugin.version>
-    <!-- Deliberately outdated: TP 10 needs a real CVE to find (Log4Shell). See the README. -->
-    <log4j.version>2.14.1</log4j.version>
+    <cyclonedx-plugin.version>2.9.3</cyclonedx-plugin.version>
+    <!-- Was 2.14.1 (Log4Shell) until TP 10; keep it on the current 2.x line. -->
+    <log4j.version>2.26.1</log4j.version>
   </properties>
 
   <dependencies>
@@ -178,6 +179,23 @@
             <id>spotbugs</id>
             <phase>verify</phase>
             <goals><goal>check</goal></goals>
+          </execution>
+        </executions>
+      </plugin>
+      <plugin>
+        <!-- SBOM : la liste de ce que contient le livrable, écrite dans target/bom.json -->
+        <groupId>org.cyclonedx</groupId>
+        <artifactId>cyclonedx-maven-plugin</artifactId>
+        <version>${cyclonedx-plugin.version}</version>
+        <configuration>
+          <outputFormat>json</outputFormat>
+          <outputName>bom</outputName>
+        </configuration>
+        <executions>
+          <execution>
+            <id>sbom</id>
+            <phase>package</phase>
+            <goals><goal>makeBom</goal></goals>
           </execution>
         </executions>
       </plugin>

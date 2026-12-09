@@ -14,16 +14,17 @@ jobs:
     permissions:
       contents: read
       packages: write   # pousser sur GHCR, seul droit ajouté par ce job
+      security-events: write   # publier le rapport SARIF de Trivy
     steps:
       - uses: actions/checkout@v7
 
       - name: Image name
         run: echo "IMAGE=ghcr.io/${GITHUB_REPOSITORY,,}" >> "$GITHUB_ENV"
 
-      - uses: docker/setup-buildx-action@v4
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069  # v4.4.1
 
       - name: Build
-        uses: docker/build-push-action@v7
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc  # v7.4.0
         with:
           context: .
           push: false
@@ -40,9 +41,34 @@ jobs:
             || { docker logs app; echo "::error::/health KO"; exit 1; }
           docker rm -f app
 
+      - name: Scan Trivy (système, rapport)
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25  # v0.36.0
+        with:
+          image-ref: ${{ env.IMAGE }}:ci
+          vuln-type: os
+          exit-code: '0'
+          severity: 'HIGH,CRITICAL'
+          limit-severities-for-sarif: true
+          format: sarif
+          output: trivy-os.sarif
+
+      - name: Publier le rapport OS (onglet Security)
+        uses: github/codeql-action/upload-sarif@v4
+        with:
+          sarif_file: trivy-os.sarif
+          category: trivy-os
+
+      - name: Scan Trivy (dépendances, bloquant)
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25  # v0.36.0
+        with:
+          image-ref: ${{ env.IMAGE }}:ci
+          vuln-type: library
+          exit-code: '1'
+          severity: 'HIGH,CRITICAL'
+
       - name: Login GHCR
         if: github.event_name == 'push'
-        uses: docker/login-action@v4
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550  # v4.8.0
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
@@ -50,7 +76,7 @@ jobs:
 
       - name: Tags
         id: meta
-        uses: docker/metadata-action@v6
+        uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302  # v6.2.0
         with:
           images: ${{ env.IMAGE }}
           tags: |
@@ -60,7 +86,7 @@ jobs:
 
       - name: Build and push
         if: github.event_name == 'push'
-        uses: docker/build-push-action@v7
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc  # v7.4.0
         with:
           context: .
           push: true
