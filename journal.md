@@ -46,3 +46,9 @@
 - Prédiction : `Version` est à 77 % à l'étape 6, sous les 80 %, le build échouera.
 - Verdict JaCoCo : `[WARNING] Rule violated for class org.sebsy.cicd.Version: instructions covered ratio is 0.77, but expected minimum is 0.80`
 
+
+### Étape 12 — SpotBugs refuse la PR
+
+- Prédiction : les deux checks passent au rouge, SpotBugs nomme la comparaison de `String` avec `==`.
+- Ligne SpotBugs : `[ERROR] Low: Comparison of String objects using == or != in org.sebsy.cicd.App.health(HttpExchange) [org.sebsy.cicd.App] At App.java:[line 38] ES_COMPARING_STRINGS_WITH_EQ`
+- Run rouge : https://github.com/CelienLR/demo-cicd-celien/actions/runs/48263653374
