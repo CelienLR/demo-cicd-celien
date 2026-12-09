@@ -72,7 +72,7 @@
 | contexte après `.dockerignore`                | 14.71 kB |
 | premier build en CI (étape 7)                 | 2 min 00 s (étape Build : 1 min 36 s) |
 | second build en CI                            | 28 s (étape Build : 13 s, toutes les couches `CACHED`) |
-| visibilité du paquet à sa création (étape 12) |        |
+| visibilité du paquet à sa création (étape 12) | Public |
 
 - Étape 5 : contexte identique avant et après, BuildKit n'envoie déjà que ce que les `COPY` lisent (`pom.xml`, `src`), pas `target/` (2,3 Mo) ni `.git/` (1 Mo) ; le `.dockerignore` protège un futur `COPY . .`.
 
@@ -123,3 +123,7 @@
 
 - Tags du paquet `ghcr.io/celienlr/demo-cicd-celien` (run https://github.com/CelienLR/demo-cicd-celien/actions/runs/48320651278) : `main`, `latest`, `sha-f8a6b8e`.
 - Après la prochaine fusion sur `main`, `main` et `latest` désigneront une autre image ; `sha-f8a6b8e` restera sur ce commit.
+
+### Étape 12 — Pull sans authentification
+
+- `docker pull ghcr.io/celienlr/demo-cicd-celien:sha-f8a6b8e` sans `docker login` : OK (`--platform linux/amd64` sur Mac Apple Silicon, l'image n'est construite que pour amd64) ; `/health` → `{"status":"UP"}`, `/version` → `{"version":"0.1.0-SNAPSHOT"}`.
