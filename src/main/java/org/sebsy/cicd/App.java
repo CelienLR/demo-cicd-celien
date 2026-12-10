@@ -1,6 +1,7 @@
 package org.sebsy.cicd;
 
 import com.sun.net.httpserver.HttpExchange;
+import com.sun.net.httpserver.HttpHandler;
 import com.sun.net.httpserver.HttpServer;
 import java.io.IOException;
 import java.net.InetSocketAddress;
@@ -9,7 +10,7 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 /**
- * The demo service: two endpoints, no framework, one logging dependency.
+ * The demo service: three endpoints, no framework, one logging dependency.
  *
  * <p>{@code /health} is what a deployment probes, {@code /version} is what proves WHICH build is
  * running — the difference between a rollback that worked and one that looks like it did.
@@ -24,8 +25,9 @@ public final class App {
   public static void main(String[] args) throws IOException {
     int port = port(System.getenv("PORT"));
     HttpServer server = HttpServer.create(new InetSocketAddress(port), 0);
-    server.createContext("/health", App::health);
-    server.createContext("/version", exchange -> respond(exchange, 200, "{\"version\":\"" + version() + "\"}"));
+    server.createContext("/health", exact("/health", App::health));
+    server.createContext("/version", exact("/version",
+        exchange -> respond(exchange, 200, "{\"version\":\"" + version() + "\"}")));
     server.createContext("/", App::index);
     server.start();
     LOG.info("demo-cicd {} listening on :{}", version(), port);
@@ -43,6 +45,17 @@ public final class App {
       return;
     }
     respond(exchange, 200, "{\"status\":\"UP\"}");
+  }
+
+  /** HttpServer matches contexts by prefix: without this guard, /health/x would answer UP. */
+  static HttpHandler exact(String path, HttpHandler handler) {
+    return exchange -> {
+      if (path.equals(exchange.getRequestURI().getPath())) {
+        handler.handle(exchange);
+        return;
+      }
+      respond(exchange, 404, "{\"error\":\"not found\"}");
+    };
   }
 
   /** The root lists the endpoints; any other unknown path answers 404. */
