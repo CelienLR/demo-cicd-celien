@@ -184,6 +184,24 @@ ed142fd0673e97e23eac54620cfb913e5ce36c25	refs/tags/v0.36.0^{}
 | ------------ | ------------------------ | ---------------- |
 | `fix: …`     | 0.1.1 (09:46)            | 0.1.1            |
 | `feat: …`    | 0.2.0 (09:52)            | 0.2.0            |
-| `feat!: …`   | 1.0.0 (10:10)            |                  |
+| `feat!: …`   | 1.0.0 (10:10)            | 1.0.0            |
 
 - Après le `fix:`, la Release PR #20 (`chore(main): release 0.1.1`) modifie trois fichiers : `pom.xml` (`0.1.0-SNAPSHOT` → `0.1.1`), `.release-please-manifest.json` (`0.1.0` → `0.1.1`) et un nouveau `CHANGELOG.md` (section « Bug Fixes »).
+
+### Étapes 7 et 8 — Les checks de la Release PR
+
+- 10:24, Release PR #20 sans y toucher : 0 check (« No checks reported »).
+- Prédiction après fermeture puis réouverture : 6 checks, comme sur nos PR (`build (21)`, `build (25)`, `Tests (JDK 21)`, `Tests (JDK 25)`, `image`, `Trivy`).
+- Après réouverture : 6 checks sur le commit (`gh pr checks 20`), dont 4 dans la zone de fusion (`build (21)`, `build (25)`, `image`, `Trivy`) ; les 2 `Tests (JDK …)` de dorny n'apparaissent que dans l'onglet Checks.
+
+### Étape 9 — Après la fusion de la Release PR
+
+- Tag : `v1.0.0` (GitHub Release `v1.0.0` publiée par `github-actions[bot]`, `pom.xml` en `1.0.0`). Début du CHANGELOG :
+
+  ```text
+  # Changelog
+
+  ## [1.0.0](https://github.com/CelienLR/demo-cicd-celien/compare/v0.1.0...v1.0.0) (2026-12-10)
+  ```
+
+- `image.yml` ne s'est pas lancé sur le tag : seul le push de la fusion sur `main` l'a déclenché. Le tag a été poussé par release-please avec le `GITHUB_TOKEN`, qui ne déclenche aucun autre workflow.
