@@ -205,3 +205,16 @@ ed142fd0673e97e23eac54620cfb913e5ce36c25	refs/tags/v0.36.0^{}
   ```
 
 - `image.yml` ne s'est pas lancé sur le tag : seul le push de la fusion sur `main` l'a déclenché. Le tag a été poussé par release-please avec le `GITHUB_TOKEN`, qui ne déclenche aucun autre workflow.
+
+### Étapes 13 et 14 — Release à la main
+
+- `gh release create v0.0.1-test --generate-notes` avec mon jeton : `image.yml` s'est lancé sur le tag (run https://github.com/CelienLR/demo-cicd-celien/actions/runs/48530508061) et a publié l'image `0.0.1-test`, contre-exemple de l'étape 9.
+- Première section des notes générées :
+
+  ```text
+  ## What's Changed
+  • fix: /health et /version ne répondent plus sur leurs sous-chemins by @CelienLR in https://github.com/CelienLR/demo-cicd-celien/pull/26
+  • chore(main): release 1.0.2 by @github-actions[bot] in https://github.com/CelienLR/demo-cicd-celien/pull/27
+  ```
+
+- Le CHANGELOG (section `1.0.2`) porte en plus un numéro de version et une date, et range le changement par type (« Bug Fixes », lien vers le commit) ; les notes générées listent les PR en vrac, PR de release comprise.
