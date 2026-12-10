@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.3](https://github.com/CelienLR/demo-cicd-celien/compare/v1.0.2...v1.0.3) (2026-12-10)
+
+
+### Documentation
+
+* **journal:** TP 11 étapes 7 à 14 ([#28](https://github.com/CelienLR/demo-cicd-celien/issues/28)) ([da9226f](https://github.com/CelienLR/demo-cicd-celien/commit/da9226fecb8d88cd88f5402c34c48eccb60fc0b5))
+
 ## [1.0.2](https://github.com/CelienLR/demo-cicd-celien/compare/v1.0.1...v1.0.2) (2026-12-10)
 
 
