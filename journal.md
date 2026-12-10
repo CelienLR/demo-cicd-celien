@@ -218,3 +218,16 @@ ed142fd0673e97e23eac54620cfb913e5ce36c25	refs/tags/v0.36.0^{}
   ```
 
 - Le CHANGELOG (section `1.0.2`) porte en plus un numéro de version et une date, et range le changement par type (« Bug Fixes », lien vers le commit) ; les notes générées listent les PR en vrac, PR de release comprise.
+
+## TP 12
+
+### Étape 3 — L'attente d'approbation
+
+- Run https://github.com/CelienLR/demo-cicd-celien/actions/runs/48535917804, statut `waiting` : « CelienLR requested your review to deploy to production ».
+- Qui peut approuver : seul `CelienLR`, unique required reviewer de `production` (« Prevent self-review » désactivé, sinon personne ne pourrait approuver).
+
+### Étapes 6 et 7 — Deux versions, chacune prouvée
+
+- Run 48535917804, lancé à 12:29, tag `1.0.2` : `/version : {"version":"1.0.2"}`
+- Run 48536627308, lancé à 12:33, tag `1.0.1` : `/version : {"version":"1.0.1"}`
+- Rollback de 1.0.2 vers 1.0.1 : 19 s du lancement au vert (11:33:42 → 11:34:01 UTC), approbation comprise.
