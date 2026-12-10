@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.2](https://github.com/CelienLR/demo-cicd-celien/compare/v1.0.1...v1.0.2) (2026-12-10)
+
+
+### Bug Fixes
+
+* /health et /version ne répondent plus sur leurs sous-chemins ([#26](https://github.com/CelienLR/demo-cicd-celien/issues/26)) ([bef7ec0](https://github.com/CelienLR/demo-cicd-celien/commit/bef7ec04aea7f7bf6499d125ef6970e0ba32cafc))
+
 ## [1.0.1](https://github.com/CelienLR/demo-cicd-celien/compare/v1.0.0...v1.0.1) (2026-12-10)
 
 
