@@ -59,7 +59,11 @@ public final class App {
     if (raw == null || raw.isBlank()) {
       return DEFAULT_PORT;
     }
-    return Integer.parseInt(raw.strip());
+    try {
+      return Integer.parseInt(raw.strip());
+    } catch (NumberFormatException e) {
+      throw new IllegalArgumentException("PORT must be a number, got: " + raw, e);
+    }
   }
 
   /** The jar manifest holds the version; a run from the IDE has none, hence the fallback. */
