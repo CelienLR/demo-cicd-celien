@@ -51,7 +51,7 @@ public final class App {
       respond(exchange, 404, "{\"error\":\"not found\"}");
       return;
     }
-    respond(exchange, 200, "{\"endpoints\":[\"/health\",\"/version\"]}");
+    respond(exchange, 200, "{\"routes\":[\"/health\",\"/version\"]}");
   }
 
   /** The port comes from the environment: the same image runs locally and in production. */
