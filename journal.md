@@ -175,3 +175,13 @@ ed142fd0673e97e23eac54620cfb913e5ce36c25	refs/tags/v0.36.0^{}
 
 - Composants livrés : 2 (`log4j-core` et `log4j-api` 2.26.1), en plus du composant principal `demo-cicd` décrit dans `metadata`.
 - JUnit n'y est pas : `<scope>test</scope>` sur `junit-jupiter` dans le `pom.xml`, il ne sert qu'aux tests et n'est pas livré.
+
+## TP 11
+
+### Étapes 4 à 6 — Versions calculées par release-please
+
+| PR fusionnée | Version attendue (heure) | Version proposée |
+| ------------ | ------------------------ | ---------------- |
+| `fix: …`     | 0.1.1 (09:46)            |                  |
+| `feat: …`    |                          |                  |
+| `feat!: …`   |                          |                  |
