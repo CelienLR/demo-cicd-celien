@@ -26,6 +26,7 @@ public final class App {
     HttpServer server = HttpServer.create(new InetSocketAddress(port), 0);
     server.createContext("/health", App::health);
     server.createContext("/version", exchange -> respond(exchange, 200, "{\"version\":\"" + version() + "\"}"));
+    server.createContext("/", App::index);
     server.start();
     LOG.info("demo-cicd {} listening on :{}", version(), port);
   }
@@ -42,6 +43,15 @@ public final class App {
       return;
     }
     respond(exchange, 200, "{\"status\":\"UP\"}");
+  }
+
+  /** The root lists the endpoints; any other unknown path answers 404. */
+  static void index(HttpExchange exchange) throws IOException {
+    if (!"/".equals(exchange.getRequestURI().getPath())) {
+      respond(exchange, 404, "{\"error\":\"not found\"}");
+      return;
+    }
+    respond(exchange, 200, "{\"endpoints\":[\"/health\",\"/version\"]}");
   }
 
   /** The port comes from the environment: the same image runs locally and in production. */
