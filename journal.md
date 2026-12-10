@@ -182,6 +182,8 @@ ed142fd0673e97e23eac54620cfb913e5ce36c25	refs/tags/v0.36.0^{}
 
 | PR fusionnée | Version attendue (heure) | Version proposée |
 | ------------ | ------------------------ | ---------------- |
-| `fix: …`     | 0.1.1 (09:46)            |                  |
-| `feat: …`    |                          |                  |
+| `fix: …`     | 0.1.1 (09:46)            | 0.1.1            |
+| `feat: …`    | 0.2.0 (09:52)            |                  |
 | `feat!: …`   |                          |                  |
+
+- Après le `fix:`, la Release PR #20 (`chore(main): release 0.1.1`) modifie trois fichiers : `pom.xml` (`0.1.0-SNAPSHOT` → `0.1.1`), `.release-please-manifest.json` (`0.1.0` → `0.1.1`) et un nouveau `CHANGELOG.md` (section « Bug Fixes »).
