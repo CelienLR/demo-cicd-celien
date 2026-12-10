@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.1](https://github.com/CelienLR/demo-cicd-celien/compare/v1.0.0...v1.0.1) (2026-12-10)
+
+
+### Bug Fixes
+
+* message clair quand PORT n est pas un nombre ([#24](https://github.com/CelienLR/demo-cicd-celien/issues/24)) ([d623694](https://github.com/CelienLR/demo-cicd-celien/commit/d623694580a34ebc19f6e76bb049d658327be3d2))
+
 ## [1.0.0](https://github.com/CelienLR/demo-cicd-celien/compare/v0.1.0...v1.0.0) (2026-12-10)
 
 
